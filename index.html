@@ -7,23 +7,23 @@
     <meta name="theme-color" content="#FFD700">
     <title>Angelita Súper Mercado</title>
     <link rel="manifest" href="data:application/manifest+json,{
-        \"name\": \"Angelita Súper Mercado\",
-        \"short_name\": \"Angelita\",
-        \"description\": \"Sistema de inventario y ventas offline\",
-        \"start_url\": \"./\",
-        \"display\": \"standalone\",
-        \"background_color\": \"#FFFFFF\",
-        \"theme_color\": \"#FFD700\",
-        \"icons\": [
+        &quot;name&quot;: &quot;Angelita Súper Mercado&quot;,
+        &quot;short_name&quot;: &quot;Angelita&quot;,
+        &quot;description&quot;: &quot;Sistema de inventario y ventas offline&quot;,
+        &quot;start_url&quot;: &quot;./&quot;,
+        &quot;display&quot;: &quot;standalone&quot;,
+        &quot;background_color&quot;: &quot;#FFFFFF&quot;,
+        &quot;theme_color&quot;: &quot;#FFD700&quot;,
+        &quot;icons&quot;: [
             {
-                \"src\": \"https://res.cloudinary.com/dcclzhsim/image/upload/v1770661126/IMG_1528_pygmbx.jpg\",
-                \"sizes\": \"512x512\",
-                \"type\": \"image/jpeg\"
+                &quot;src&quot;: &quot;https://res.cloudinary.com/dcclzhsim/image/upload/v1770661126/IMG_1528_pygmbx.jpg&quot;,
+                &quot;sizes&quot;: &quot;512x512&quot;,
+                &quot;type&quot;: &quot;image/jpeg&quot;
             }
         ]
     }">
     <style>
-        /* Reset y base */
+        /* Estilos generales */
         * {
             margin: 0;
             padding: 0;
@@ -49,20 +49,6 @@
             --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
         }
         
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --light: #2d2d2d;
-                --medium: #404040;
-                --dark: #f0f0f0;
-                --white: #1a1a1a;
-                --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-            }
-            body {
-                background: #121212;
-                color: #f0f0f0;
-            }
-        }
-        
         body {
             font-family: var(--font);
             background: var(--light);
@@ -72,7 +58,7 @@
             padding-bottom: 60px;
         }
         
-        /* Splash Screen / Loading */
+        /* Splash Screen */
         #splash-screen {
             position: fixed;
             top: 0;
@@ -85,77 +71,73 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.5s ease;
         }
         
         .splash-logo {
             width: 90%;
-            max-width: 400px;
+            max-width: 300px;
             height: auto;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
             border: 5px solid white;
         }
         
         .splash-title {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 900;
             color: var(--blue);
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
         
         .splash-subtitle {
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: var(--blue-dark);
             font-weight: 700;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
         }
         
         .loading-spinner {
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             border: 4px solid rgba(0, 71, 171, 0.2);
             border-top-color: var(--blue);
             border-radius: 50%;
             animation: spin 1s linear infinite;
+            margin-top: 20px;
         }
         
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
         
-        /* Header y Logo */
+        /* Header */
         .app-header {
             background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
             color: white;
-            padding: var(--spacing);
+            padding: 12px;
             text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            display: none; /* Oculto hasta que cargue */
+            display: none;
         }
         
         .header-logo-container {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 10px;
+            gap: 10px;
+            margin-bottom: 8px;
         }
         
         .header-logo {
-            width: 60px;
-            height: 60px;
-            border-radius: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
             object-fit: cover;
-            border: 3px solid var(--yellow);
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--yellow);
         }
         
         .logo-text {
@@ -163,30 +145,27 @@
         }
         
         .logo-main {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 900;
             color: var(--yellow);
             text-shadow: 2px 2px 0 var(--blue-dark);
-            letter-spacing: 1px;
             display: block;
         }
         
         .logo-sub {
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-weight: 800;
             background: var(--yellow);
             color: var(--blue);
-            padding: 3px 8px;
-            border-radius: 12px;
-            letter-spacing: 0.5px;
+            padding: 2px 6px;
+            border-radius: 10px;
             display: inline-block;
             margin-top: 2px;
         }
         
         .store-info {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             opacity: 0.9;
-            margin-top: 5px;
         }
         
         /* Navegación */
@@ -195,28 +174,26 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 1px;
             background: var(--medium);
-            padding: 1px;
             position: sticky;
-            top: 120px;
+            top: 0;
             z-index: 99;
-            display: none; /* Oculto hasta que cargue */
+            display: none;
         }
         
         .nav-btn {
             background: var(--white);
             border: none;
-            padding: 14px 8px;
+            padding: 12px 5px;
             font-family: var(--font);
             font-weight: 600;
             color: var(--dark);
             cursor: pointer;
-            transition: all 0.3s;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 4px;
-            font-size: 0.8rem;
-            min-height: 64px;
+            font-size: 0.75rem;
+            min-height: 60px;
         }
         
         .nav-btn.active {
@@ -225,66 +202,54 @@
             font-weight: 700;
         }
         
-        .nav-btn:active {
-            transform: scale(0.98);
-        }
-        
         .btn-icon {
-            font-size: 1.2rem;
+            font-size: 1rem;
         }
         
         /* Contenido principal */
         .main-content {
             padding: var(--spacing);
-            max-width: 800px;
-            margin: 0 auto;
-            display: none; /* Oculto hasta que cargue */
+            display: none;
         }
         
         .content-panel {
             display: none;
-            animation: fadeIn 0.3s ease;
         }
         
         .content-panel.active {
             display: block;
+            animation: fadeIn 0.3s ease;
         }
         
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         
         h2 {
             color: var(--blue);
-            margin-bottom: var(--spacing);
+            margin-bottom: 15px;
             padding-bottom: 8px;
             border-bottom: 2px solid var(--yellow);
-            font-size: 1.5rem;
-        }
-        
-        h3 {
-            color: var(--blue-dark);
-            margin: 12px 0;
-            font-size: 1.1rem;
+            font-size: 1.3rem;
         }
         
         /* Formularios */
         .form {
             background: var(--white);
-            padding: var(--spacing);
+            padding: 15px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
         }
         
         .form-group {
-            margin-bottom: var(--spacing);
+            margin-bottom: 12px;
         }
         
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: var(--spacing);
+            gap: 12px;
         }
         
         @media (max-width: 480px) {
@@ -295,19 +260,19 @@
         
         label {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             font-weight: 600;
             color: var(--blue-dark);
+            font-size: 0.9rem;
         }
         
         input, select {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             border: 2px solid var(--medium);
             border-radius: var(--radius);
             font-family: var(--font);
-            font-size: 1rem;
-            transition: border 0.3s;
+            font-size: 0.95rem;
         }
         
         input:focus, select:focus {
@@ -315,29 +280,23 @@
             border-color: var(--blue);
         }
         
-        input:invalid {
-            border-color: var(--danger);
-        }
-        
         /* Botones */
         .form-actions {
             display: flex;
-            gap: var(--spacing);
-            margin-top: 24px;
+            gap: 10px;
+            margin-top: 20px;
         }
         
         .btn-primary, .btn-secondary {
             flex: 1;
-            padding: 14px 20px;
+            padding: 12px;
             border: none;
             border-radius: var(--radius);
             font-family: var(--font);
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-            min-height: 48px;
+            min-height: 44px;
         }
         
         .btn-primary {
@@ -347,14 +306,12 @@
         
         .btn-primary:active {
             background: var(--blue-dark);
-            transform: translateY(2px);
         }
         
         .btn-primary:disabled {
             background: var(--medium);
             color: #999;
             cursor: not-allowed;
-            transform: none;
         }
         
         .btn-secondary {
@@ -363,42 +320,29 @@
             border: 2px solid var(--medium);
         }
         
-        .btn-secondary:active {
-            background: var(--medium);
-            transform: translateY(2px);
-        }
-        
         /* Inventario */
         .panel-header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: var(--spacing);
-            margin-bottom: var(--spacing);
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
         }
         
         .search-container {
             display: flex;
             gap: 8px;
-            flex: 1;
-            min-width: 250px;
-        }
-        
-        .search-container input {
-            flex: 1;
         }
         
         .inventory-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: var(--spacing);
-            margin-bottom: var(--spacing);
+            gap: 10px;
+            margin-bottom: 15px;
         }
         
         .stat-card {
             background: var(--white);
-            padding: var(--spacing);
+            padding: 10px;
             border-radius: var(--radius);
             text-align: center;
             box-shadow: var(--shadow);
@@ -406,80 +350,50 @@
         
         .stat-label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             color: var(--blue-dark);
-            margin-bottom: 8px;
+            margin-bottom: 5px;
         }
         
         .stat-value {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 900;
             color: var(--blue);
-        }
-        
-        .stat-value.warning {
-            color: var(--warning);
-        }
-        
-        .stat-value.danger {
-            color: var(--danger);
         }
         
         .inventory-list {
             background: var(--white);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            overflow: hidden;
+            min-height: 200px;
         }
         
         .product-card {
-            padding: var(--spacing);
+            padding: 12px;
             border-bottom: 1px solid var(--medium);
-            transition: background 0.2s;
         }
         
         .product-card:last-child {
             border-bottom: none;
         }
         
-        .product-card:hover {
-            background: rgba(0, 71, 171, 0.05);
-        }
-        
-        .product-card.low-stock {
-            border-left: 4px solid var(--warning);
-        }
-        
-        .product-card.out-of-stock {
-            border-left: 4px solid var(--danger);
-        }
-        
         .product-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         
         .product-name {
             font-weight: 700;
-            font-size: 1.1rem;
             color: var(--blue-dark);
-        }
-        
-        .product-code {
-            font-size: 0.8rem;
-            color: #666;
-            background: var(--light);
-            padding: 2px 8px;
-            border-radius: 10px;
         }
         
         .product-details {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            font-size: 0.9rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            font-size: 0.85rem;
         }
         
         .product-price {
@@ -487,190 +401,19 @@
             color: var(--blue);
         }
         
-        .product-stock {
-            text-align: right;
-        }
-        
-        .stock-low {
-            color: var(--warning);
-            font-weight: 700;
-        }
-        
-        .stock-out {
-            color: var(--danger);
-            font-weight: 700;
-        }
-        
-        .product-category {
-            font-size: 0.85rem;
-            color: #666;
-        }
-        
-        .product-unit {
-            font-size: 0.85rem;
-            color: #666;
-            text-align: right;
-        }
-        
         .empty-state {
-            padding: 40px var(--spacing);
+            padding: 30px 15px;
             text-align: center;
             color: #666;
             font-style: italic;
-        }
-        
-        /* Vender */
-        .sell-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--spacing);
-        }
-        
-        @media (max-width: 768px) {
-            .sell-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .product-list {
-            max-height: 400px;
-            overflow-y: auto;
-            background: var(--white);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            margin-top: 12px;
-        }
-        
-        .sale-items {
-            background: var(--white);
-            padding: var(--spacing);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            min-height: 200px;
-            margin-bottom: var(--spacing);
-        }
-        
-        .sale-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--medium);
-        }
-        
-        .sale-item:last-child {
-            border-bottom: none;
-        }
-        
-        .sale-item-info {
-            flex: 1;
-        }
-        
-        .sale-item-quantity {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 12px;
-        }
-        
-        .quantity-btn {
-            width: 30px;
-            height: 30px;
-            border: none;
-            background: var(--light);
-            border-radius: 50%;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .sale-summary {
-            background: var(--white);
-            padding: var(--spacing);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            margin-bottom: var(--spacing);
-        }
-        
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-        }
-        
-        .summary-row.total {
-            border-top: 2px solid var(--medium);
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--blue);
-            margin-top: 8px;
-            padding-top: 12px;
-        }
-        
-        .sale-actions {
-            display: flex;
-            gap: var(--spacing);
-        }
-        
-        /* Reportes */
-        .reports-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--spacing);
-        }
-        
-        @media (max-width: 768px) {
-            .reports-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .report-card {
-            background: var(--white);
-            padding: var(--spacing);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-        
-        .report-card.full-width {
-            grid-column: 1 / -1;
-        }
-        
-        .report-content {
-            margin: 12px 0;
-        }
-        
-        .report-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--medium);
-        }
-        
-        .report-item:last-child {
-            border-bottom: none;
-        }
-        
-        .report-label {
-            font-weight: 600;
-        }
-        
-        .report-value {
-            font-weight: 700;
-        }
-        
-        .low-stock-list {
-            max-height: 200px;
-            overflow-y: auto;
         }
         
         /* Toast */
         .toast {
             position: fixed;
             bottom: 20px;
-            right: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             background: var(--blue);
             color: white;
             padding: 12px 20px;
@@ -678,16 +421,18 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             z-index: 1000;
             display: none;
-            animation: slideIn 0.3s ease;
+            max-width: 90%;
+            text-align: center;
         }
         
         .toast.show {
             display: block;
+            animation: slideUp 0.3s ease;
         }
         
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
         }
         
         /* Footer */
@@ -697,49 +442,46 @@
             left: 0;
             width: 100%;
             background: var(--white);
-            padding: 10px var(--spacing);
+            padding: 8px 12px;
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #666;
             border-top: 1px solid var(--medium);
-            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
-            display: none; /* Oculto hasta que cargue */
+            display: none;
         }
         
         .app-status {
-            font-size: 0.75rem;
-            margin-top: 4px;
+            font-size: 0.7rem;
+            margin-top: 3px;
             color: #888;
         }
     </style>
 </head>
 <body>
-    <!-- Splash Screen con la imagen del usuario -->
+    <!-- Splash Screen -->
     <div id="splash-screen">
         <img src="https://res.cloudinary.com/dcclzhsim/image/upload/v1770661126/IMG_1528_pygmbx.jpg" 
              alt="Angelita Súper Mercado" 
-             class="splash-logo"
-             onerror="this.src='https://via.placeholder.com/400x300/FFD700/0047AB?text=Angelita+Súper+Mercado'">
+             class="splash-logo">
         <h1 class="splash-title">Angelita</h1>
         <p class="splash-subtitle">SÚPER MERCADO</p>
-        <p style="color: var(--blue-dark); margin-bottom: 20px;">Puerto Plata, República Dominicana</p>
+        <p style="color: var(--blue-dark); font-size: 0.9rem;">Puerto Plata, República Dominicana</p>
         <div class="loading-spinner"></div>
     </div>
 
-    <!-- Aplicación principal (oculta inicialmente) -->
+    <!-- Aplicación principal -->
     <header class="app-header">
         <div class="header-logo-container">
             <img src="https://res.cloudinary.com/dcclzhsim/image/upload/v1770661126/IMG_1528_pygmbx.jpg" 
                  alt="Logo Angelita" 
-                 class="header-logo"
-                 onerror="this.src='https://via.placeholder.com/60x60/FFD700/0047AB?text=A'">
+                 class="header-logo">
             <div class="logo-text">
                 <span class="logo-main">Angelita</span>
                 <span class="logo-sub">SÚPER MERCADO</span>
             </div>
         </div>
         <div class="store-info">
-            <p>Puerto Plata, República Dominicana • <span id="current-date"></span></p>
+            <p>Puerto Plata, RD • <span id="current-date"></span></p>
         </div>
     </header>
 
@@ -774,7 +516,7 @@
                 
                 <div class="form-group">
                     <label for="product-code">Código (opcional)</label>
-                    <input type="text" id="product-code" placeholder="Se generará automáticamente si está vacío">
+                    <input type="text" id="product-code" placeholder="Se generará automáticamente">
                 </div>
                 
                 <div class="form-row">
@@ -793,7 +535,7 @@
                     <div class="form-group">
                         <label for="product-category">Categoría *</label>
                         <select id="product-category" required>
-                            <option value="">Seleccione una categoría</option>
+                            <option value="">Seleccione categoría</option>
                             <option value="Lácteos">Lácteos</option>
                             <option value="Granos">Granos</option>
                             <option value="Bebidas">Bebidas</option>
@@ -819,7 +561,7 @@
                 
                 <div class="form-actions">
                     <button type="submit" class="btn-primary">Guardar Producto</button>
-                    <button type="reset" class="btn-secondary">Limpiar Formulario</button>
+                    <button type="reset" class="btn-secondary">Limpiar</button>
                 </div>
             </form>
         </section>
@@ -829,7 +571,7 @@
             <div class="panel-header">
                 <h2>Inventario de Productos</h2>
                 <div class="search-container">
-                    <input type="text" id="search-input" placeholder="Buscar por nombre o categoría...">
+                    <input type="text" id="search-input" placeholder="Buscar producto...">
                     <button id="export-btn" class="btn-secondary">Exportar</button>
                 </div>
             </div>
@@ -841,11 +583,11 @@
                 </div>
                 <div class="stat-card">
                     <span class="stat-label">Stock Bajo</span>
-                    <span id="low-stock-count" class="stat-value warning">0</span>
+                    <span id="low-stock-count" class="stat-value">0</span>
                 </div>
                 <div class="stat-card">
                     <span class="stat-label">Sin Stock</span>
-                    <span id="out-of-stock-count" class="stat-value danger">0</span>
+                    <span id="out-of-stock-count" class="stat-value">0</span>
                 </div>
             </div>
             
@@ -859,41 +601,30 @@
         <!-- Panel: Vender -->
         <section id="sell" class="content-panel">
             <h2>Registrar Venta</h2>
-            
-            <div class="sell-container">
-                <div class="product-selector">
-                    <h3>Seleccionar Producto</h3>
-                    <div class="search-container">
-                        <input type="text" id="sell-search" placeholder="Buscar producto para vender...">
-                    </div>
-                    <div id="sell-product-list" class="product-list">
-                        <div class="empty-state">
-                            <p>Cargando productos...</p>
-                        </div>
-                    </div>
+            <div class="form">
+                <div class="form-group">
+                    <label for="sell-product-select">Seleccionar Producto</label>
+                    <select id="sell-product-select">
+                        <option value="">Seleccione un producto</option>
+                    </select>
                 </div>
                 
-                <div class="sale-details">
-                    <h3>Detalles de la Venta</h3>
-                    <div id="sale-items" class="sale-items">
-                        <p class="empty-state">Selecciona productos para la venta</p>
-                    </div>
-                    
-                    <div class="sale-summary">
-                        <div class="summary-row">
-                            <span>Subtotal:</span>
-                            <span id="subtotal">RD$ 0.00</span>
-                        </div>
-                        <div class="summary-row total">
-                            <span>Total:</span>
-                            <span id="total">RD$ 0.00</span>
-                        </div>
-                    </div>
-                    
-                    <div class="sale-actions">
-                        <button id="complete-sale" class="btn-primary" disabled>Completar Venta</button>
-                        <button id="cancel-sale" class="btn-secondary">Cancelar</button>
-                    </div>
+                <div class="form-group">
+                    <label for="sell-quantity">Cantidad a vender</label>
+                    <input type="number" id="sell-quantity" min="1" value="1" placeholder="Cantidad">
+                </div>
+                
+                <div class="form-group">
+                    <label>Stock disponible: <span id="available-stock">0</span></label>
+                </div>
+                
+                <div class="form-group">
+                    <label>Total a pagar: <span id="sell-total">RD$ 0.00</span></label>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="complete-sale-btn" class="btn-primary" disabled>Completar Venta</button>
+                    <button id="cancel-sale-btn" class="btn-secondary">Cancelar</button>
                 </div>
             </div>
         </section>
@@ -901,56 +632,24 @@
         <!-- Panel: Reportes -->
         <section id="reports" class="content-panel">
             <h2>Reportes y Estadísticas</h2>
-            
-            <div class="reports-container">
-                <div class="report-card">
-                    <h3>Resumen del Inventario</h3>
-                    <div class="report-content">
-                        <div class="report-item">
-                            <span class="report-label">Valor Total del Inventario:</span>
-                            <span id="inventory-value" class="report-value">RD$ 0.00</span>
-                        </div>
-                        <div class="report-item">
-                            <span class="report-label">Productos en Stock Bajo (&lt;5):</span>
-                            <span id="low-stock-report" class="report-value warning">0</span>
-                        </div>
-                        <div class="report-item">
-                            <span class="report-label">Productos Agotados:</span>
-                            <span id="out-of-stock-report" class="report-value danger">0</span>
-                        </div>
-                        <div class="report-item">
-                            <span class="report-label">Categoría con Más Productos:</span>
-                            <span id="top-category" class="report-value">-</span>
-                        </div>
-                    </div>
+            <div class="form">
+                <div class="form-group">
+                    <label>Valor total del inventario:</label>
+                    <h3 id="total-inventory-value">RD$ 0.00</h3>
                 </div>
                 
-                <div class="report-card">
-                    <h3>Ventas del Día</h3>
-                    <div class="report-content">
-                        <div class="report-item">
-                            <span class="report-label">Total Ventas Hoy:</span>
-                            <span id="today-sales-count" class="report-value">0</span>
-                        </div>
-                        <div class="report-item">
-                            <span class="report-label">Ingresos del Día:</span>
-                            <span id="today-revenue" class="report-value">RD$ 0.00</span>
-                        </div>
-                        <div class="report-item">
-                            <span class="report-label">Producto Más Vendido:</span>
-                            <span id="top-selling" class="report-value">-</span>
-                        </div>
-                    </div>
-                    <button id="view-sales-history" class="btn-secondary" style="margin-top: 15px; width: 100%;">
-                        Ver Historial de Ventas
-                    </button>
+                <div class="form-group">
+                    <label>Productos con stock bajo (<5):</label>
+                    <h3 id="low-stock-items">0 productos</h3>
                 </div>
                 
-                <div class="report-card full-width">
-                    <h3>Productos con Stock Bajo</h3>
-                    <div id="low-stock-list" class="low-stock-list">
-                        <p class="empty-state">No hay productos con stock bajo</p>
-                    </div>
+                <div class="form-group">
+                    <label>Ventas hoy:</label>
+                    <h3 id="sales-today">0 ventas</h3>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="refresh-reports" class="btn-primary">Actualizar Reportes</button>
                 </div>
             </div>
         </section>
@@ -961,7 +660,7 @@
 
     <!-- Footer -->
     <footer class="app-footer">
-        <p>Angelita Súper Mercado &copy; <span id="current-year"></span> - Puerto Plata, RD</p>
+        <p>Angelita Súper Mercado &copy; <span id="current-year"></span></p>
         <p class="app-status">
             <span id="connection-status">✅ Conectado</span> | 
             <span id="db-status">💾 Datos locales</span>
@@ -969,242 +668,202 @@
     </footer>
 
     <script>
-        // Service Worker para PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                // Crear un service worker inline
-                const swContent = `
-                self.addEventListener('install', (event) => {
-                    event.waitUntil(
-                        caches.open('angelita-v1').then((cache) => {
-                            return cache.addAll([
-                                './',
-                                'https://res.cloudinary.com/dcclzhsim/image/upload/v1770661126/IMG_1528_pygmbx.jpg'
-                            ]);
-                        })
-                    );
-                });
-                
-                self.addEventListener('fetch', (event) => {
-                    event.respondWith(
-                        caches.match(event.request).then((response) => {
-                            return response || fetch(event.request).catch(() => {
-                                return new Response('Sin conexión, datos locales disponibles', {
-                                    headers: { 'Content-Type': 'text/plain' }
-                                });
-                            });
-                        })
-                    );
-                });
-                `;
-                
-                const blob = new Blob([swContent], { type: 'application/javascript' });
-                const swURL = URL.createObjectURL(blob);
-                
-                navigator.serviceWorker.register(swURL)
-                    .then(() => console.log('Service Worker registrado'))
-                    .catch(error => console.log('Error en Service Worker:', error));
-            });
-        }
-
-        // Base de datos con Dexie.js
-        const db = new Dexie('AngelitaSuperMercado');
-        db.version(1).stores({
-            productos: '++id, nombre, codigo, precio, cantidad, categoria, unidad, fechaCreacion',
-            ventas: '++id, fecha, productos, total, detalles'
-        });
-
+        // ============================================
+        // CÓDIGO SIMPLIFICADO Y FUNCIONAL
+        // ============================================
+        
         // Variables globales
         let productos = [];
         let ventas = [];
-        let saleItems = [];
-        let currentView = 'add-product';
-
-        // Inicialización
-        document.addEventListener('DOMContentLoaded', () => {
-            // Ocultar splash screen después de 2 segundos
+        
+        // Función para mostrar/ocultar elementos
+        function show(element) {
+            element.style.display = 'block';
+        }
+        
+        function hide(element) {
+            element.style.display = 'none';
+        }
+        
+        // Toast de notificaciones
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
             setTimeout(() => {
-                document.getElementById('splash-screen').style.opacity = '0';
-                setTimeout(() => {
-                    document.getElementById('splash-screen').style.display = 'none';
-                    // Mostrar la aplicación
-                    document.querySelector('.app-header').style.display = 'block';
-                    document.querySelector('.main-nav').style.display = 'grid';
-                    document.querySelector('.main-content').style.display = 'block';
-                    document.querySelector('.app-footer').style.display = 'block';
-                    
-                    // Inicializar la aplicación
-                    initApp();
-                }, 500);
-            }, 2000);
-            
-            // Actualizar fecha actual
-            updateCurrentDate();
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-            
-            // Mostrar notificación de instalación PWA
-            showInstallPrompt();
-        });
-
-        function updateCurrentDate() {
+                toast.classList.remove('show');
+            }, duration);
+        }
+        
+        // Actualizar fecha
+        function updateDate() {
             const now = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('current-date').textContent = now.toLocaleDateString('es-DO', options);
+            document.getElementById('current-year').textContent = now.getFullYear();
         }
-
-        function showInstallPrompt() {
-            let deferredPrompt;
+        
+        // Navegación entre paneles
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
             
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPrompt = e;
-                
-                // Mostrar toast de instalación después de 5 segundos
-                setTimeout(() => {
-                    showToast('¡Instala esta app en tu pantalla de inicio para mejor experiencia!', 5000);
-                }, 5000);
-                
-                // Botón de instalación manual (podría agregarse)
-                document.getElementById('install-btn')?.addEventListener('click', () => {
-                    deferredPrompt.prompt();
-                    deferredPrompt.userChoice.then((choiceResult) => {
-                        if (choiceResult.outcome === 'accepted') {
-                            showToast('¡App instalada correctamente!');
-                        }
-                        deferredPrompt = null;
-                    });
-                });
-            });
-        }
-
-        function initApp() {
-            // Cargar datos
-            loadProductos();
-            loadVentas();
-            
-            // Navegación entre paneles
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const view = btn.dataset.view;
-                    switchView(view);
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Quitar clase active de todos los botones
+                    navButtons.forEach(btn => btn.classList.remove('active'));
                     
-                    // Actualizar clases activas
-                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
+                    // Agregar clase active al botón clickeado
+                    button.classList.add('active');
+                    
+                    // Ocultar todos los paneles
+                    document.querySelectorAll('.content-panel').forEach(panel => {
+                        panel.classList.remove('active');
+                    });
+                    
+                    // Mostrar el panel correspondiente
+                    const viewId = button.getAttribute('data-view');
+                    document.getElementById(viewId).classList.add('active');
+                    
+                    // Cargar datos según el panel
+                    if (viewId === 'inventory') {
+                        loadInventory();
+                    } else if (viewId === 'sell') {
+                        loadSellProducts();
+                    } else if (viewId === 'reports') {
+                        loadReports();
+                    }
                 });
             });
-            
-            // Formulario de producto
-            document.getElementById('product-form').addEventListener('submit', addProducto);
-            
-            // Generar código automático si está vacío
-            document.getElementById('product-code').addEventListener('blur', function() {
-                if (!this.value.trim()) {
-                    const name = document.getElementById('product-name').value;
-                    if (name) {
-                        const code = name.substring(0, 3).toUpperCase() + 
-                                   Date.now().toString().substr(-4);
-                        this.value = code;
+        }
+        
+        // ============================================
+        // BASE DE DATOS SIMPLIFICADA (sin Dexie.js)
+        // ============================================
+        
+        // Usamos localStorage como base de datos simple
+        const DB_NAME = 'angelita_db';
+        
+        function saveData() {
+            const data = {
+                productos: productos,
+                ventas: ventas,
+                lastUpdate: new Date().toISOString()
+            };
+            localStorage.setItem(DB_NAME, JSON.stringify(data));
+        }
+        
+        function loadData() {
+            const data = localStorage.getItem(DB_NAME);
+            if (data) {
+                try {
+                    const parsed = JSON.parse(data);
+                    productos = parsed.productos || [];
+                    ventas = parsed.ventas || [];
+                    
+                    // Mostrar estadísticas iniciales
+                    updateStats();
+                    showToast('Datos cargados correctamente', 2000);
+                } catch (e) {
+                    console.error('Error al cargar datos:', e);
+                    productos = [];
+                    ventas = [];
+                }
+            } else {
+                // Datos de ejemplo para probar
+                productos = [
+                    { 
+                        id: 1, 
+                        nombre: 'Arroz', 
+                        codigo: 'ARR001',
+                        precio: 45.50, 
+                        cantidad: 20, 
+                        categoria: 'Granos', 
+                        unidad: 'lb' 
+                    },
+                    { 
+                        id: 2, 
+                        nombre: 'Leche', 
+                        codigo: 'LEC002',
+                        precio: 65.00, 
+                        cantidad: 15, 
+                        categoria: 'Lácteos', 
+                        unidad: 'und' 
+                    },
+                    { 
+                        id: 3, 
+                        nombre: 'Jabón', 
+                        codigo: 'JAB003',
+                        precio: 25.00, 
+                        cantidad: 3, 
+                        categoria: 'Limpieza', 
+                        unidad: 'und' 
                     }
+                ];
+                ventas = [];
+                saveData();
+            }
+        }
+        
+        // ============================================
+        // FUNCIONALIDAD DE PRODUCTOS
+        // ============================================
+        
+        function setupProductForm() {
+            const form = document.getElementById('product-form');
+            
+            // Generar código automático
+            document.getElementById('product-name').addEventListener('blur', function() {
+                const codeField = document.getElementById('product-code');
+                if (!codeField.value && this.value) {
+                    const prefix = this.value.substring(0, 3).toUpperCase();
+                    const random = Math.floor(Math.random() * 900) + 100;
+                    codeField.value = prefix + random;
                 }
             });
             
-            // Buscador de inventario
-            document.getElementById('search-input').addEventListener('input', filterInventory);
-            
-            // Exportar inventario
-            document.getElementById('export-btn').addEventListener('click', exportInventory);
-            
-            // Buscador de ventas
-            document.getElementById('sell-search').addEventListener('input', filterSellProducts);
-            
-            // Botones de venta
-            document.getElementById('complete-sale').addEventListener('click', completeSale);
-            document.getElementById('cancel-sale').addEventListener('click', cancelSale);
-            
-            // Historial de ventas
-            document.getElementById('view-sales-history').addEventListener('click', showSalesHistory);
-            
-            // Actualizar estadísticas cada 30 segundos
-            setInterval(updateStats, 30000);
-            
-            // Verificar conexión
-            updateConnectionStatus();
-            window.addEventListener('online', updateConnectionStatus);
-            window.addEventListener('offline', updateConnectionStatus);
-        }
-
-        function switchView(view) {
-            // Ocultar todos los paneles
-            document.querySelectorAll('.content-panel').forEach(panel => {
-                panel.classList.remove('active');
-            });
-            
-            // Mostrar panel seleccionado
-            document.getElementById(view).classList.add('active');
-            currentView = view;
-            
-            // Actualizar datos según el panel
-            switch(view) {
-                case 'inventory':
-                    renderInventory();
-                    break;
-                case 'sell':
-                    renderSellProducts();
-                    break;
-                case 'reports':
-                    updateReports();
-                    break;
-            }
-        }
-
-        // Funciones de productos
-        async function addProducto(e) {
-            e.preventDefault();
-            
-            const producto = {
-                nombre: document.getElementById('product-name').value.trim(),
-                codigo: document.getElementById('product-code').value.trim() || 
-                       document.getElementById('product-name').value.substring(0, 3).toUpperCase() + 
-                       Date.now().toString().substr(-4),
-                precio: parseFloat(document.getElementById('product-price').value),
-                cantidad: parseInt(document.getElementById('product-quantity').value),
-                categoria: document.getElementById('product-category').value,
-                unidad: document.getElementById('product-unit').value,
-                fechaCreacion: new Date().toISOString()
-            };
-            
-            try {
-                await db.productos.add(producto);
+            // Guardar producto
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nombre = document.getElementById('product-name').value.trim();
+                const codigo = document.getElementById('product-code').value.trim();
+                const precio = parseFloat(document.getElementById('product-price').value);
+                const cantidad = parseInt(document.getElementById('product-quantity').value);
+                const categoria = document.getElementById('product-category').value;
+                const unidad = document.getElementById('product-unit').value;
+                
+                if (!nombre || isNaN(precio) || isNaN(cantidad) || !categoria || !unidad) {
+                    showToast('Por favor complete todos los campos requeridos');
+                    return;
+                }
+                
+                const nuevoProducto = {
+                    id: Date.now(), // ID único basado en timestamp
+                    nombre: nombre,
+                    codigo: codigo || 'PROD' + Date.now().toString().substr(-6),
+                    precio: precio,
+                    cantidad: cantidad,
+                    categoria: categoria,
+                    unidad: unidad,
+                    fechaCreacion: new Date().toISOString()
+                };
+                
+                productos.push(nuevoProducto);
+                saveData();
+                
                 showToast('✅ Producto agregado correctamente');
-                document.getElementById('product-form').reset();
-                productos.push(producto);
+                form.reset();
+                updateStats();
                 
                 // Si estamos en inventario, actualizar la vista
-                if (currentView === 'inventory') {
-                    renderInventory();
+                if (document.getElementById('inventory').classList.contains('active')) {
+                    loadInventory();
                 }
-                
-                // Actualizar estadísticas
-                updateStats();
-            } catch (error) {
-                showToast('❌ Error al agregar producto: ' + error.message);
-            }
+            });
         }
-
-        async function loadProductos() {
-            try {
-                productos = await db.productos.toArray();
-                updateStats();
-                if (currentView === 'inventory') {
-                    renderInventory();
-                }
-            } catch (error) {
-                showToast('❌ Error al cargar productos');
-            }
-        }
-
-        function renderInventory() {
+        
+        function loadInventory() {
             const container = document.getElementById('inventory-list');
             const searchTerm = document.getElementById('search-input').value.toLowerCase();
             
@@ -1212,8 +871,7 @@
             if (searchTerm) {
                 filtered = productos.filter(p => 
                     p.nombre.toLowerCase().includes(searchTerm) || 
-                    p.categoria.toLowerCase().includes(searchTerm) ||
-                    p.codigo.toLowerCase().includes(searchTerm)
+                    p.categoria.toLowerCase().includes(searchTerm)
                 );
             }
             
@@ -1223,330 +881,162 @@
             }
             
             container.innerHTML = filtered.map(producto => `
-                <div class="product-card ${producto.cantidad === 0 ? 'out-of-stock' : producto.cantidad < 5 ? 'low-stock' : ''}">
-                    <div class="product-header">
-                        <span class="product-name">${producto.nombre}</span>
-                        <span class="product-code">${producto.codigo}</span>
-                    </div>
-                    <div class="product-details">
-                        <div>
-                            <span class="product-price">RD$ ${producto.precio.toFixed(2)}</span>
-                            <div class="product-category">${producto.categoria}</div>
-                        </div>
-                        <div class="product-stock">
-                            <span class="${producto.cantidad === 0 ? 'stock-out' : producto.cantidad < 5 ? 'stock-low' : ''}">
-                                ${producto.cantidad} ${producto.unidad}
-                            </span>
-                            <div class="product-unit">${getUnitName(producto.unidad)}</div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function filterInventory() {
-            renderInventory();
-        }
-
-        function getUnitName(unit) {
-            const units = {
-                'und': 'Unidad',
-                'docena': 'Docena',
-                'lb': 'Libra',
-                'kg': 'Kilogramo',
-                'paquete': 'Paquete'
-            };
-            return units[unit] || unit;
-        }
-
-        // Funciones de ventas
-        function renderSellProducts() {
-            const container = document.getElementById('sell-product-list');
-            const searchTerm = document.getElementById('sell-search').value.toLowerCase();
-            
-            let filtered = productos.filter(p => p.cantidad > 0);
-            if (searchTerm) {
-                filtered = filtered.filter(p => 
-                    p.nombre.toLowerCase().includes(searchTerm) || 
-                    p.categoria.toLowerCase().includes(searchTerm)
-                );
-            }
-            
-            if (filtered.length === 0) {
-                container.innerHTML = '<div class="empty-state"><p>No hay productos disponibles</p></div>';
-                return;
-            }
-            
-            container.innerHTML = filtered.map(producto => `
-                <div class="product-card" data-id="${producto.id}" onclick="addToSale(${producto.id})">
+                <div class="product-card">
                     <div class="product-header">
                         <span class="product-name">${producto.nombre}</span>
                         <span class="product-price">RD$ ${producto.precio.toFixed(2)}</span>
                     </div>
                     <div class="product-details">
-                        <div class="product-category">${producto.categoria}</div>
-                        <div class="product-stock">Disponible: ${producto.cantidad} ${producto.unidad}</div>
+                        <div>
+                            <span>Código: ${producto.codigo}</span><br>
+                            <span>Categoría: ${producto.categoria}</span>
+                        </div>
+                        <div>
+                            <span>Stock: ${producto.cantidad} ${producto.unidad}</span><br>
+                            <span>Valor: RD$ ${(producto.precio * producto.cantidad).toFixed(2)}</span>
+                        </div>
                     </div>
                 </div>
             `).join('');
         }
-
-        function filterSellProducts() {
-            renderSellProducts();
-        }
-
-        function addToSale(productId) {
-            const producto = productos.find(p => p.id === productId);
-            if (!producto) return;
+        
+        // ============================================
+        // FUNCIONALIDAD DE VENTAS
+        // ============================================
+        
+        function loadSellProducts() {
+            const select = document.getElementById('sell-product-select');
+            select.innerHTML = '<option value="">Seleccione un producto</option>';
             
-            // Buscar si ya está en la venta
-            const existingItem = saleItems.find(item => item.id === productId);
+            productos.filter(p => p.cantidad > 0).forEach(producto => {
+                const option = document.createElement('option');
+                option.value = producto.id;
+                option.textContent = `${producto.nombre} - RD$ ${producto.precio.toFixed(2)} (Stock: ${producto.cantidad} ${producto.unidad})`;
+                select.appendChild(option);
+            });
             
-            if (existingItem) {
-                // Verificar stock disponible
-                if (existingItem.cantidadVenta < producto.cantidad) {
-                    existingItem.cantidadVenta += 1;
+            // Actualizar cuando se selecciona un producto
+            select.addEventListener('change', function() {
+                const productId = parseInt(this.value);
+                const producto = productos.find(p => p.id === productId);
+                
+                if (producto) {
+                    document.getElementById('available-stock').textContent = producto.cantidad + ' ' + producto.unidad;
+                    document.getElementById('sell-quantity').max = producto.cantidad;
+                    document.getElementById('sell-quantity').value = 1;
+                    updateSaleTotal();
                 } else {
-                    showToast('❌ No hay suficiente stock');
-                    return;
+                    document.getElementById('available-stock').textContent = '0';
+                    document.getElementById('sell-quantity').value = 1;
+                    document.getElementById('sell-total').textContent = 'RD$ 0.00';
                 }
-            } else {
-                // Agregar nuevo producto a la venta
-                saleItems.push({
-                    id: producto.id,
-                    nombre: producto.nombre,
-                    precio: producto.precio,
-                    cantidadVenta: 1,
-                    stockDisponible: producto.cantidad,
-                    unidad: producto.unidad
-                });
-            }
+            });
             
-            updateSaleDisplay();
+            // Actualizar total cuando cambia la cantidad
+            document.getElementById('sell-quantity').addEventListener('input', updateSaleTotal);
+            
+            // Botón de completar venta
+            document.getElementById('complete-sale-btn').addEventListener('click', completeSale);
+            
+            // Botón de cancelar
+            document.getElementById('cancel-sale-btn').addEventListener('click', () => {
+                document.getElementById('sell-product-select').value = '';
+                document.getElementById('sell-quantity').value = 1;
+                document.getElementById('available-stock').textContent = '0';
+                document.getElementById('sell-total').textContent = 'RD$ 0.00';
+                document.getElementById('complete-sale-btn').disabled = true;
+            });
         }
-
-        function updateSaleDisplay() {
-            const container = document.getElementById('sale-items');
-            const completeBtn = document.getElementById('complete-sale');
+        
+        function updateSaleTotal() {
+            const select = document.getElementById('sell-product-select');
+            const quantity = parseInt(document.getElementById('sell-quantity').value) || 0;
+            const productId = parseInt(select.value);
+            const producto = productos.find(p => p.id === productId);
+            const completeBtn = document.getElementById('complete-sale-btn');
             
-            if (saleItems.length === 0) {
-                container.innerHTML = '<p class="empty-state">Selecciona productos para la venta</p>';
+            if (producto && quantity > 0 && quantity <= producto.cantidad) {
+                const total = producto.precio * quantity;
+                document.getElementById('sell-total').textContent = 'RD$ ' + total.toFixed(2);
+                completeBtn.disabled = false;
+            } else {
+                document.getElementById('sell-total').textContent = 'RD$ 0.00';
                 completeBtn.disabled = true;
+            }
+        }
+        
+        function completeSale() {
+            const select = document.getElementById('sell-product-select');
+            const quantity = parseInt(document.getElementById('sell-quantity').value);
+            const productId = parseInt(select.value);
+            const producto = productos.find(p => p.id === productId);
+            
+            if (!producto || quantity <= 0 || quantity > producto.cantidad) {
+                showToast('Error en los datos de la venta');
                 return;
             }
             
-            let subtotal = 0;
+            // Crear registro de venta
+            const venta = {
+                id: Date.now(),
+                fecha: new Date().toISOString(),
+                productoId: producto.id,
+                productoNombre: producto.nombre,
+                cantidad: quantity,
+                precioUnitario: producto.precio,
+                total: producto.precio * quantity
+            };
             
-            container.innerHTML = saleItems.map(item => {
-                const itemTotal = item.precio * item.cantidadVenta;
-                subtotal += itemTotal;
-                
-                return `
-                <div class="sale-item">
-                    <div class="sale-item-info">
-                        <div style="font-weight: 600;">${item.nombre}</div>
-                        <div style="font-size: 0.9rem; color: #666;">RD$ ${item.precio.toFixed(2)} c/u</div>
-                    </div>
-                    <div class="sale-item-quantity">
-                        <button class="quantity-btn" onclick="updateSaleQuantity(${item.id}, -1)">-</button>
-                        <span style="min-width: 30px; text-align: center;">${item.cantidadVenta}</span>
-                        <button class="quantity-btn" onclick="updateSaleQuantity(${item.id}, 1)">+</button>
-                    </div>
-                    <div style="font-weight: 700; min-width: 80px; text-align: right;">
-                        RD$ ${itemTotal.toFixed(2)}
-                    </div>
-                    <button style="margin-left: 10px; background: none; border: none; color: #dc3545; cursor: pointer;" 
-                            onclick="removeFromSale(${item.id})">✕</button>
-                </div>
-                `;
-            }).join('');
+            ventas.push(venta);
             
-            document.getElementById('subtotal').textContent = `RD$ ${subtotal.toFixed(2)}`;
-            document.getElementById('total').textContent = `RD$ ${subtotal.toFixed(2)}`;
-            completeBtn.disabled = false;
+            // Actualizar stock del producto
+            producto.cantidad -= quantity;
+            
+            // Guardar cambios
+            saveData();
+            
+            // Mostrar confirmación
+            showToast(`✅ Venta registrada: ${quantity} ${producto.unidad} de ${producto.nombre} por RD$ ${venta.total.toFixed(2)}`);
+            
+            // Limpiar formulario
+            select.value = '';
+            document.getElementById('sell-quantity').value = 1;
+            document.getElementById('available-stock').textContent = '0';
+            document.getElementById('sell-total').textContent = 'RD$ 0.00';
+            document.getElementById('complete-sale-btn').disabled = true;
+            
+            // Actualizar estadísticas
+            updateStats();
         }
-
-        function updateSaleQuantity(productId, change) {
-            const itemIndex = saleItems.findIndex(item => item.id === productId);
-            if (itemIndex === -1) return;
-            
-            const newQuantity = saleItems[itemIndex].cantidadVenta + change;
-            
-            // Validar límites
-            if (newQuantity < 1) {
-                removeFromSale(productId);
-                return;
-            }
-            
-            if (newQuantity > saleItems[itemIndex].stockDisponible) {
-                showToast('❌ No hay suficiente stock');
-                return;
-            }
-            
-            saleItems[itemIndex].cantidadVenta = newQuantity;
-            updateSaleDisplay();
+        
+        // ============================================
+        // FUNCIONALIDAD DE REPORTES
+        // ============================================
+        
+        function loadReports() {
+            updateReports();
+            document.getElementById('refresh-reports').addEventListener('click', updateReports);
         }
-
-        function removeFromSale(productId) {
-            saleItems = saleItems.filter(item => item.id !== productId);
-            updateSaleDisplay();
-        }
-
-        async function completeSale() {
-            try {
-                const venta = {
-                    fecha: new Date().toISOString(),
-                    productos: saleItems.map(item => ({
-                        id: item.id,
-                        nombre: item.nombre,
-                        cantidad: item.cantidadVenta,
-                        precio: item.precio,
-                        subtotal: item.precio * item.cantidadVenta
-                    })),
-                    total: saleItems.reduce((sum, item) => sum + (item.precio * item.cantidadVenta), 0),
-                    detalles: `Venta de ${saleItems.length} productos`
-                };
-                
-                // Guardar venta
-                await db.ventas.add(venta);
-                
-                // Actualizar stock de productos
-                for (const item of saleItems) {
-                    const producto = await db.productos.get(item.id);
-                    if (producto) {
-                        producto.cantidad -= item.cantidadVenta;
-                        await db.productos.put(producto);
-                    }
-                }
-                
-                // Actualizar lista local
-                await loadProductos();
-                
-                // Mostrar confirmación
-                showToast(`✅ Venta registrada por RD$ ${venta.total.toFixed(2)}`);
-                
-                // Reiniciar venta
-                saleItems = [];
-                updateSaleDisplay();
-                
-                // Actualizar reportes si estamos en esa vista
-                if (currentView === 'reports') {
-                    updateReports();
-                }
-                
-            } catch (error) {
-                showToast('❌ Error al registrar venta: ' + error.message);
-            }
-        }
-
-        function cancelSale() {
-            if (saleItems.length > 0 && confirm('¿Cancelar esta venta?')) {
-                saleItems = [];
-                updateSaleDisplay();
-                showToast('Venta cancelada');
-            }
-        }
-
-        // Funciones de reportes
-        async function updateReports() {
-            // Valor del inventario
+        
+        function updateReports() {
+            // Calcular valor total del inventario
             const inventoryValue = productos.reduce((sum, p) => sum + (p.precio * p.cantidad), 0);
-            document.getElementById('inventory-value').textContent = `RD$ ${inventoryValue.toFixed(2)}`;
+            document.getElementById('total-inventory-value').textContent = 'RD$ ' + inventoryValue.toFixed(2);
             
-            // Stock bajo y agotado
-            const lowStock = productos.filter(p => p.cantidad > 0 && p.cantidad < 5).length;
-            const outOfStock = productos.filter(p => p.cantidad === 0).length;
+            // Contar productos con stock bajo
+            const lowStockCount = productos.filter(p => p.cantidad > 0 && p.cantidad < 5).length;
+            document.getElementById('low-stock-items').textContent = lowStockCount + ' productos';
             
-            document.getElementById('low-stock-report').textContent = lowStock;
-            document.getElementById('out-of-stock-report').textContent = outOfStock;
-            
-            // Categoría con más productos
-            const categories = {};
-            productos.forEach(p => {
-                categories[p.categoria] = (categories[p.categoria] || 0) + 1;
-            });
-            
-            let topCategory = '-';
-            let maxCount = 0;
-            for (const [category, count] of Object.entries(categories)) {
-                if (count > maxCount) {
-                    maxCount = count;
-                    topCategory = category;
-                }
-            }
-            document.getElementById('top-category').textContent = topCategory;
-            
-            // Ventas del día
+            // Contar ventas de hoy
             const today = new Date().toISOString().split('T')[0];
-            const ventasHoy = ventas.filter(v => v.fecha.startsWith(today));
-            const todayRevenue = ventasHoy.reduce((sum, v) => sum + v.total, 0);
-            
-            document.getElementById('today-sales-count').textContent = ventasHoy.length;
-            document.getElementById('today-revenue').textContent = `RD$ ${todayRevenue.toFixed(2)}`;
-            
-            // Producto más vendido
-            const productSales = {};
-            ventasHoy.forEach(v => {
-                v.productos.forEach(p => {
-                    productSales[p.nombre] = (productSales[p.nombre] || 0) + p.cantidad;
-                });
-            });
-            
-            let topProduct = '-';
-            let maxSales = 0;
-            for (const [product, sales] of Object.entries(productSales)) {
-                if (sales > maxSales) {
-                    maxSales = sales;
-                    topProduct = product;
-                }
-            }
-            document.getElementById('top-selling').textContent = topProduct;
-            
-            // Lista de stock bajo
-            const lowStockList = productos.filter(p => p.cantidad > 0 && p.cantidad < 5);
-            const lowStockContainer = document.getElementById('low-stock-list');
-            
-            if (lowStockList.length === 0) {
-                lowStockContainer.innerHTML = '<p class="empty-state">No hay productos con stock bajo</p>';
-            } else {
-                lowStockContainer.innerHTML = lowStockList.map(p => `
-                    <div class="report-item">
-                        <span>${p.nombre}</span>
-                        <span class="warning">${p.cantidad} ${p.unidad}</span>
-                    </div>
-                `).join('');
-            }
+            const todaySales = ventas.filter(v => v.fecha.startsWith(today)).length;
+            document.getElementById('sales-today').textContent = todaySales + ' ventas';
         }
-
-        async function loadVentas() {
-            try {
-                ventas = await db.ventas.toArray();
-            } catch (error) {
-                console.error('Error al cargar ventas:', error);
-            }
-        }
-
-        async function showSalesHistory() {
-            // Implementar historial de ventas
-            const ventasRecientes = ventas.slice(-10).reverse(); // Últimas 10 ventas
-            
-            if (ventasRecientes.length === 0) {
-                alert('No hay historial de ventas');
-                return;
-            }
-            
-            let historyText = 'Historial de Ventas Recientes:\n\n';
-            ventasRecientes.forEach((venta, index) => {
-                const fecha = new Date(venta.fecha).toLocaleString('es-DO');
-                historyText += `${index + 1}. ${fecha}\n`;
-                historyText += `   Total: RD$ ${venta.total.toFixed(2)}\n`;
-                historyText += `   Productos: ${venta.productos.length}\n\n`;
-            });
-            
-            alert(historyText);
-        }
-
-        // Funciones auxiliares
+        
+        // ============================================
+        // ESTADÍSTICAS Y EXPORTACIÓN
+        // ============================================
+        
         function updateStats() {
             document.getElementById('total-products').textContent = productos.length;
             
@@ -1555,8 +1045,11 @@
             
             document.getElementById('low-stock-count').textContent = lowStock;
             document.getElementById('out-of-stock-count').textContent = outOfStock;
+            
+            // Actualizar estado de conexión
+            updateConnectionStatus();
         }
-
+        
         function exportInventory() {
             const dataStr = JSON.stringify(productos, null, 2);
             const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
@@ -1570,33 +1063,62 @@
             
             showToast('📥 Inventario exportado como JSON');
         }
-
-        function showToast(message, duration = 3000) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, duration);
-        }
-
+        
         function updateConnectionStatus() {
             const statusElement = document.getElementById('connection-status');
             if (navigator.onLine) {
                 statusElement.textContent = '✅ Conectado';
-                statusElement.style.color = '#28a745';
             } else {
                 statusElement.textContent = '⚠️ Sin conexión';
-                statusElement.style.color = '#ffc107';
-                showToast('Modo offline activado - Trabajando con datos locales', 2000);
             }
         }
-
-        // Exponer funciones globales necesarias
-        window.addToSale = addToSale;
-        window.updateSaleQuantity = updateSaleQuantity;
-        window.removeFromSale = removeFromSale;
+        
+        // ============================================
+        // INICIALIZACIÓN DE LA APLICACIÓN
+        // ============================================
+        
+        function initApp() {
+            // Ocultar splash screen después de 2 segundos
+            setTimeout(() => {
+                const splashScreen = document.getElementById('splash-screen');
+                splashScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    hide(splashScreen);
+                    
+                    // Mostrar la aplicación
+                    show(document.querySelector('.app-header'));
+                    show(document.querySelector('.main-nav'));
+                    show(document.querySelector('.main-content'));
+                    show(document.querySelector('.app-footer'));
+                    
+                    // Inicializar componentes
+                    updateDate();
+                    loadData();
+                    setupNavigation();
+                    setupProductForm();
+                    
+                    // Configurar buscador de inventario
+                    document.getElementById('search-input').addEventListener('input', loadInventory);
+                    
+                    // Configurar botón de exportar
+                    document.getElementById('export-btn').addEventListener('click', exportInventory);
+                    
+                    // Configurar eventos de conexión
+                    window.addEventListener('online', updateConnectionStatus);
+                    window.addEventListener('offline', updateConnectionStatus);
+                    
+                    // Mostrar mensaje de bienvenida
+                    setTimeout(() => {
+                        showToast('Bienvenido a Angelita Súper Mercado', 2000);
+                    }, 500);
+                    
+                }, 300);
+            }, 2000);
+        }
+        
+        // Iniciar la aplicación cuando se cargue la página
+        document.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
